@@ -1,145 +1,50 @@
-# Timeline Pro
+# 时序图 · Timeline Pro TT
 
-> 为 [SillyTavern](https://github.com/SillyTavern/SillyTavern) 打造的交互式时间线图扩展——将你的聊天历史渲染成可导航的分支节点图。
+为 TauriTavern 做的本地会话分支图。沿当前路径回看正文、搜索书签和发言人，选中旧楼层或备选回复，再决定是否分出一条新线。
 
----
+## 安装
 
-## 📦 安装
+在 TauriTavern 的「扩展 → 安装扩展」中粘贴下面的仓库地址，安装后重新加载界面。
 
-SillyTavern → Extensions → Install Extension
-```
-https://github.com/lumenbloom/Extension-Timeline-Pro
-```
-
-或手动克隆到 `SillyTavern/data/default-user/extensions/`。
-
----
-
-## 🚀 快速上手
-
-- 打开任意对话 → 扩展面板 **Timeline Pro** → **Show Timeline**
-- 或在聊天框输入 `/tl`
-- 点击 **×** 或模态框外部关闭
-
----
-
-## ✨ 亮点功能
-
-### 交互式时间线图谱
-
-- **交互式图例** — 图谱右下角展示所有角色和书签颜色，悬停高亮预览，点击锁定筛选
-- **金色路径** — 打开时间线时，当前会话路径自动高亮标记，一眼定位
-
-### 多会话 / 分支导航
-
-- 在图中点击任意节点，可跳转到对应消息的会话位置
-- **群聊支持** — 群聊中所有成员的对话历史同样可浏览
-
-### 节点交互
-
-- **单击** — 弹出详情面板：发送者、时间戳、消息内容、滑动轮次、全部分支列表；点击即可跳转或创建分支
-- **双击** — 快速跳转到该消息
-- **悬停预览** — 鼠标悬停节点 250ms 后显示消息摘要
-
-### 书签路径高亮
-
-- 书签标记的消息到根节点的整条路径以书签颜色高亮，边线加粗，层级提升，方便追溯关键节点
-
-### 斜杠命令
-
-- `/tl` — 打开时间线
-- `/tl r` — 强制重载图谱
-
----
-
-## ⚙️ 设置
-
-| 设置项 | 说明 | 默认 |
-|--------|------|------|
-| Lock Nodes | 禁止拖动节点 | ✅ |
-| Fixed Tooltip | 固定工具提示位置 | ❌ |
-| Show Legend | 显示交互式图例 | ✅ |
-| Bookmark Color | 书签路径颜色 | #ff0000 |
-
-更多颜色、形状、间距等设置在抽屉面板中调整。
-
----
-
-## 📄 许可
-
-MIT
-
----
-
----
-
-# 📖 English
-
-> An interactive timeline graph extension for [SillyTavern](https://github.com/SillyTavern/SillyTavern) — visualize your chat history as a branching, navigable node graph.
-
----
-
-## 📦 Installation
-
-SillyTavern → Extensions → Install Extension
-```
-https://github.com/lumenbloom/Extension-Timeline-Pro
+```text
+https://github.com/zhq4768/Timeline-Pro-TT
 ```
 
-Or clone manually into `SillyTavern/data/default-user/extensions/`.
+也可以退出酒馆后，将仓库克隆到当前用户的 `extensions/Timeline-Pro-TT` 目录。无需安装 Node 或编译。建议使用提供 `/chat-jump` 和 `branchChat` 的近期 Canary。本版按 2.5.1 dev 的 `b367401eee7c` 接口开发。不要同时启用原版和本版，以免快捷命令冲突。
 
----
+## 使用
 
-## 🚀 Quick Start
+按 **Alt + T** 或点输入框左边的分支图标。第一次可以输入 `/tl demo` 查看四条虚构的航海路线，示例不会读写真实聊天。
 
-- Open any chat → Extension panel **Timeline Pro** → **Show Timeline**
-- Or type `/tl` in the chat input
-- Click **×** or outside the modal to close
+| 操作 | 结果 |
+| --- | --- |
+| `/tl`、`/tl r` | 打开时重新读取会话 |
+| `/tl #12`、`/tl 灯塔` | 筛选第 12 楼或包含指定文字的节点，楼层从 0 开始 |
+| 单击、双击节点 | 预览、打开所属会话并定位。共享节点默认优先当前会话 |
+| 点击图例、书签、分岔 | 叠加筛选，按 Enter 或 Shift + Enter 逐条查看 |
+| 拖动画布、滚轮、转向 | 平移、缩放、横纵布局切换 |
+| 仅当前会话 | 减少大存档的读取量，再点一次恢复全部会话 |
+| 选候选回复 → 从候选分支 → 确认创建 | 调用 TT 的分支功能并打开新会话，原会话保留 |
 
----
+圆点表示角色，方块表示用户，菱形标记书签，小亮点提示有候选回复。当前会话高亮，共享前缀只画一次。多条路径说出同一句话时仍各有自己的节点。共享节点可先在右侧选会话。定位和分支可能会切换当前会话，请在生成结束后操作。
 
-## ✨ Highlights
+扩展面板的「时序图」可调节点大小、书签颜色、图例。若其他扩展占用了 `/tl`，本扩展改用 `/tltt`。布局固定，保留整图平移，不提供原版的单节点拖动与全部样式选项。
 
-### Interactive Timeline Graph
+## 两套可选主题
 
-- **Interactive Legend** — Shows all characters and bookmark colors in the bottom-right corner. Hover to preview, click to lock filtering
-- **Gold Path** — The current conversation's path is auto-highlighted on open, so you always know where you are
+扩展安装后，另存下方 JSON 文件，分别在 **用户设置 → UI 主题 → 导入** 中选择文件。也可以退出 TT 后把两个 JSON 复制到当前用户的 `themes` 文件夹。请先另存已有的自定义 CSS。两套都导入后，按 **Alt + Shift + L** 在主界面切换，也可从主题下拉框恢复原有主题。
 
-### Multi-Session / Branch Navigation
+- [星穹夜航](https://raw.githubusercontent.com/zhq4768/Timeline-Pro-TT/main/themes/星穹夜航.json)　`/tl night`　深蓝夜空、黄铜星盘和山顶穹幕，背景图内嵌于 CSS。
+- [晴窗手札](https://raw.githubusercontent.com/zhq4768/Timeline-Pro-TT/main/themes/晴窗手札.json)　`/tl day`　灰白纸面、墨绿标记、简化头像，正文和角色名仍然可见。
 
-- Click any node to jump to the corresponding message in its chat session
-- **Group Chat Support** — Browse all members' conversations in group chats
+## 数据与实现
 
-### Node Interactions
+仅在打开时间线时通过 TT 的本地接口读取当前角色或群组的会话。示例、插件和主题不需要模型密钥、CDN 或外部图片。扩展设置写入 TT，图谱不持久化。聊天正文按纯文本展示。并发读取最多三个会话，个别读取失败会提示。图谱按发言身份和正文匹配共同前缀，不推断未保存的历史关系。
 
-- **Click** — Opens a detail panel with sender, timestamp, message content, swipe count, and full branch list. Navigate to any session or create a new branch
-- **Double-click** — Quick jump to the message
-- **Hover Preview** — Message summary appears after 250ms
+使用原生 Canvas 绘图，通过 TT 的楼层定位处理虚拟滚动。切换会话后重新检查角色、目标楼层与候选内容。跨会话打开、分支和延迟加载依赖 TT 的接口，升级后如有异常请先刷新图谱。
 
-### Bookmark Path Highlighting
+开发测试使用 Node.js 22 或更高版本，在项目根目录运行 `node --test tests/core.test.js`。测试采用虚构会话和模拟的宿主接口。
 
-- The full path from a bookmarked message to the root is highlighted in the bookmark's color, with thicker edges and higher z-index — trace key story beats at a glance
+## 致谢
 
-### Slash Commands
-
-- `/tl` — Open the timeline
-- `/tl r` — Force-reload the graph
-
----
-
-## ⚙️ Settings
-
-| Setting | Description | Default |
-|---------|-------------|---------|
-| Lock Nodes | Prevent node movement | ✅ |
-| Fixed Tooltip | Pin tooltip position | ❌ |
-| Show Legend | Display interactive legend | ✅ |
-| Bookmark Color | Bookmark path color | #ff0000 |
-
-More color, shape, and spacing settings available in the drawer panel.
-
----
-
-## 📄 License
-
-MIT
+基于 lumenbloom 的 [Extension-Timeline-Pro](https://github.com/lumenbloom/Extension-Timeline-Pro/tree/f3c3406cca3780b0a4108094b6e59dd9d374da6d)（原项目 README 标注 MIT）。本分支重新实现了数据读取、布局、交互与 TT 集成，保留上游 Git 历史。两套主题可独立使用。

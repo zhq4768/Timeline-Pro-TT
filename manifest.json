@@ -1,11 +1,12 @@
 {
-    "display_name": "Timeline Pro",
-    "loading_order": 9,
-    "requires": [],
-    "optional": [],
-    "js": "index.js",
-    "css": "tl_style.css",
-    "author": "lumenbloom",
-    "version": "2.1.0",
-    "homePage": "https://github.com/lumenbloom/Extension-Timeline-Pro"
+  "display_name": "时序图 · Timeline Pro TT",
+  "loading_order": 99,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "timeline.css",
+  "author": "zhq4768 · based on lumenbloom",
+  "version": "3.0.0",
+  "homePage": "https://github.com/zhq4768/Timeline-Pro-TT",
+  "auto_update": false
 }
