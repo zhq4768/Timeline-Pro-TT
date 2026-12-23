@@ -148,3 +148,21 @@ test('toolbar stays native while the extension panel and hotkeys remain availabl
     assert.match(js,/Alt \+ T/);
     assert.match(js,/Alt \+ Shift \+ L/);
 });
+
+test('office prompt rows keep inactive labels readable and long names wrappable',()=>{
+    const readTheme = name => JSON.parse(readFileSync(new URL('../themes/'+name+'.json',import.meta.url),'utf8')).custom_css;
+    const css = readTheme('晴窗手札');
+    const row = css.match(/li\.completion_prompt_manager_prompt_disabled\{([^}]+)\}/)?.[1] ?? '';
+    const label = row.match(/--tt-prompt-ink:(#[a-f0-9]{6})/i)?.[1];
+    const paper = row.match(/background:(#[a-f0-9]{6})/i)?.[1];
+    const luminance = hex => {
+        assert.match(hex, /^#[0-9a-f]{6}$/i);
+        const [r,g,b] = hex.slice(1).match(/../g).map(pair => parseInt(pair,16)/255)
+            .map(value => value <= .04045 ? value / 12.92 : ((value + .055)/1.055)**2.4);
+        return .2126*r + .7152*g + .0722*b;
+    };
+    assert.ok((luminance(paper)+.05)/(luminance(label)+.05) >= 4.5);
+    assert.match(css,/\.completion_prompt_manager_prompt_name\{[^}]*color:var\(--tt-prompt-ink\)[^}]*overflow-wrap:anywhere/);
+    assert.match(css,/\.prompt-manager-inspect-action,span\[title\][^{}]+\{color:inherit/);
+    assert.doesNotMatch(readTheme('星穹夜航'),/--tt-prompt-ink/);
+});
