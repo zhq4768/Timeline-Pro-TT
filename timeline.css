@@ -1,5 +1,7 @@
-#tpt-launch{background:transparent!important;color:var(--tt-action,var(--SmartThemeBodyColor));border:none;box-shadow:none;display:flex;align-items:center;justify-content:center;align-self:center;cursor:pointer;flex:none;width:var(--bottomFormBlockSize,32px);height:var(--bottomFormBlockSize,32px);padding:3px;opacity:.83}
-#tpt-launch:hover{opacity:1;filter:brightness(1.2)}
+:is(#tpt-launch,#tpt-swap){background:transparent!important;color:var(--tt-action,var(--SmartThemeBodyColor));border:none;box-shadow:none;display:flex;align-items:center;justify-content:center;align-self:center;cursor:pointer;flex:none;width:var(--bottomFormBlockSize,32px);height:var(--bottomFormBlockSize,32px);padding:3px;opacity:.83}
+:is(#tpt-launch,#tpt-swap):hover{opacity:1;filter:brightness(1.2)}
+#tpt-swap[hidden]{display:none!important}
+@media(max-width:550px){#tpt-swap{display:none!important}}
 #tpt-settings .tpt-actions{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0}
 #tpt-settings label{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.93em}
 #tpt-settings input[type=range]{flex:1;min-width:70px}
@@ -75,5 +77,5 @@
  #timeline-pro-tt nav,#timeline-pro-tt .tp-legend{left:8px}
  #timeline-pro-tt nav{top:8px}
  #timeline-pro-tt .tp-legend{bottom:6px}
- #tpt-launch{max-width:27px}
+ :is(#tpt-launch,#tpt-swap){max-width:27px}
 }
