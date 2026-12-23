@@ -84,8 +84,8 @@ function openTimeline(demo = false, initialQuery = '') {
             // Resolve before switching sessions, and validate the owner again in navigate().
             const branch = fork ? (await import('/scripts/bookmarks.js')).branchChat : null;
             if (fork && !branch) throw Error('当前版本未提供分支接口。');
-            const hydrate = async d => (await import('/script.js')).hydrateChatMessageSwipes(d);
-            await navigate({get,owner:data.owner,ref,depth:n.depth,fork,swipeId,swipeText,branch,hydrate});
+            const {hydrateChatMessageSwipes:hydrate,isGenerating} = await import('/script.js');
+            await navigate({get,owner:data.owner,ref,depth:n.depth,fork,swipeId,swipeText,branch,hydrate,isGenerating});
             box.close();
         } catch(err) {
             alert('未能完成操作。'+err.message);
@@ -226,8 +226,18 @@ function openTimeline(demo = false, initialQuery = '') {
             if(!signal.aborted) emptyState(err.message || '未能读取会话，请刷新重试。');
         }
     }
+    // TT replaces the content of #custom-style on theme changes. Repaint in place
+    // so the current filter, viewport and an open reply preview all survive.
+    const styleWatcher = new MutationObserver(()=>{
+        if (!view) return;
+        view.recolor();
+        for (const b of legend.children) b.style.setProperty('--tp-person',view.tint({person:b.dataset.person}));
+        if (selection) $('.tp-by')?.style.setProperty('--tp-person',view.tint(selection));
+    });
+    const sheet=document.getElementById('custom-style');
+    if (sheet) styleWatcher.observe(sheet,{childList:true,characterData:true,subtree:true});
     ui('close').onclick=()=>{if(!working)box.close();};
-    box.onclose=()=>{request?.abort();view?.dispose();clearTimeout(searchDelay);box.remove();if(dialog===box)dialog=null;};
+    box.onclose=()=>{styleWatcher.disconnect();request?.abort();view?.dispose();clearTimeout(searchDelay);box.remove();if(dialog===box)dialog=null;};
     box.onclick=e=>{if(e.target===box && !working) box.close();};
     box.oncancel=e=>{if(working)e.preventDefault();};
     ui('refresh').onclick=load;

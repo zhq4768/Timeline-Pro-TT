@@ -119,11 +119,11 @@ export function matches(nodes, query, person, marks, forks) {
         && (!q || (floor !== null ? n.depth === floor : n.text.toLowerCase().includes(q)
             || n.person.toLowerCase().includes(q) || n.mark.toLowerCase().includes(q))));
 }
-export async function navigate({get, owner, ref, depth, fork = false, swipeId = null, swipeText, branch, hydrate}) {
+export async function navigate({get, owner, ref, depth, fork = false, swipeId = null, swipeText, branch, hydrate, isGenerating}) {
     function check() {
         const ctx = get();
         if (!owner || contextKey(ctx) !== owner) throw Error('当前角色已切换，请重新打开时间线。');
-        if (ctx.streamingProcessor && !ctx.streamingProcessor.isFinished && !ctx.streamingProcessor.isStopped) throw Error('请等待本轮生成完成。');
+        if (isGenerating?.() || (ctx.streamingProcessor && !ctx.streamingProcessor.isFinished && !ctx.streamingProcessor.isStopped)) throw Error('请等待本轮生成完成。');
         return ctx;
     }
     let ctx = check();

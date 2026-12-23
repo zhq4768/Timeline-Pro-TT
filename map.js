@@ -4,8 +4,12 @@ export function plot(host, graph, select, jump, opts) {
     const ctx = canvas.getContext('2d');
     const colors = getComputedStyle(host);
     const css = name => colors.getPropertyValue('--tp-' + name).trim();
-    const accent = css('accent'), dim = css('line'), fg = css('text'), bg = css('panel');
-    const palette = [css('bot'), css('user'), '#c18de0', '#ee9566', '#6c9ee2', '#d77c91', '#8da856'];
+    let accent, dim, fg, bg, palette;
+    function readColors() {
+        accent = css('accent'); dim = css('line'); fg = css('text'); bg = css('panel');
+        palette = [css('bot'), css('user'), '#c18de0', '#ee9566', '#6c9ee2', '#d77c91', '#8da856'];
+    }
+    readColors();
     const tint = n => n.mark ? opts.markColor : palette[graph.people.get(n.person) % palette.length];
     let w = 0, h = 0, tx = 0, ty = 0, zoom = 1, selected, hits, vertical = opts.vertical;
     let minZoom = .015, frame = 0, hover, timer, drag, rafCenter = true;
@@ -152,6 +156,7 @@ export function plot(host, graph, select, jump, opts) {
     };
     canvas.ondblclick = e => {const n=find(e); if(n) jump(n);};
     return {fit,scale,tint,center,
+        recolor() { readColors();paint(); },
         select(n) { selected=n;paint(); },
         filter(set) { hits=set; paint(); },
         flip() { vertical=!vertical;fit();return vertical; },

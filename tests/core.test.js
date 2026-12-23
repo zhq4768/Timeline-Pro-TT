@@ -107,6 +107,7 @@ test('stale text, owner, generation and failed switch refuse actions',async()=>{
     const ref=graph(await history(ctx,assert.fail,{only:true})).nodes[0].refs[0];
     const opts={...native(ctx,log),ref,fork:true,branch:assert.fail};
     await assert.rejects(navigate({...opts,owner:'c:gone'}),/角色/);
+    await assert.rejects(navigate({...opts,isGenerating:()=>true}),/生成/);
     ctx.streamingProcessor={isFinished:false};
     await assert.rejects(navigate(opts),/生成/);
     ctx.streamingProcessor=null;ctx.chat[0].mes='edited';
