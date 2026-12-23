@@ -14,7 +14,7 @@ https://github.com/zhq4768/Timeline-Pro-TT
 
 ## 使用
 
-点输入框左边的分支图标或按 **Alt + T**。第一次可以输入 `/tl demo` 查看四条虚构的航海路线，示例不会读写真实聊天。
+按 **Alt + T** 或在「扩展 → 时序图」点「打开时间线」。输入栏保留酒馆原有的按钮。第一次可以输入 `/tl demo` 查看四条虚构的航海路线，示例不会读写真实聊天。
 
 | 操作 | 结果 |
 | --- | --- |
@@ -32,7 +32,7 @@ https://github.com/zhq4768/Timeline-Pro-TT
 
 ## 两套可选主题
 
-扩展安装后，另存下方 JSON 文件，分别在 **用户设置 → UI 主题 → 导入** 中选择文件。也可以退出 TT 后把两个 JSON 复制到当前用户的 `themes` 文件夹。请先另存已有的自定义 CSS。两套都导入后，点输入框左侧的半圆日光图标或按 **Alt + Shift + L** 在主界面切换，也可从主题下拉框恢复原有主题。窄屏会收起日光图标。如果输入法或系统拦截了快捷键，在「扩展 → 时序图」也能点选主题和示例。
+扩展安装后，另存下方 JSON 文件，分别在 **用户设置 → UI 主题 → 导入** 中选择文件。也可以退出 TT 后把两个 JSON 复制到当前用户的 `themes` 文件夹。请先另存已有的自定义 CSS。两套都导入后，按 **Alt + Shift + L** 在主界面切换，也可从主题下拉框恢复原有主题。如果输入法或系统拦截了快捷键，在「扩展 → 时序图」也能点选主题和示例。
 
 - [星穹夜航](https://raw.githubusercontent.com/zhq4768/Timeline-Pro-TT/main/themes/星穹夜航.json)　`/tl night`　深蓝夜空、黄铜星盘和山顶穹幕，背景图内嵌于 CSS。
 - [晴窗手札](https://raw.githubusercontent.com/zhq4768/Timeline-Pro-TT/main/themes/晴窗手札.json)　`/tl day`　灰白纸面、墨绿标记、简化头像，正文和角色名仍然可见。

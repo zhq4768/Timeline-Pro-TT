@@ -139,3 +139,12 @@ test('two self-contained TT theme files, no remote fonts, scripts or images',()=
         if(name==='星穹夜航')assert.equal(theme.custom_css.match(/data:image\/svg\+xml/g)?.length,2);
     }
 });
+
+test('toolbar stays native while the extension panel and hotkeys remain available',()=>{
+    const js=readFileSync(new URL('../index.js',import.meta.url),'utf8');
+    const styles=readFileSync(new URL('../timeline.css',import.meta.url),'utf8');
+    assert.doesNotMatch(js+styles,/leftSendForm|tpt-launch|tpt-swap/);
+    assert.match(js,/#extensions_settings/);
+    assert.match(js,/Alt \+ T/);
+    assert.match(js,/Alt \+ Shift \+ L/);
+});

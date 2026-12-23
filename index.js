@@ -291,19 +291,6 @@ function install() {
     color.onchange=()=>{prefs.markColor=color.value;save();};
     legend.onchange=()=>{prefs.legend=legend.checked;save();};
     document.querySelector('#extensions_settings')?.append(panel);
-    const launch=btn('',()=>openTimeline(),'时序图 · Alt + T');
-    launch.id='tpt-launch';launch.setAttribute('aria-label','打开时间线');
-    launch.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="7" r="2.6"/><path d="M6 8v8m0 0c0-7 12 0 12-6"/></svg>';
-    document.querySelector('#leftSendForm')?.append(launch);
-    const themeSelect=document.querySelector('#themes');
-    if (themeSelect) {
-        const swap=btn('',toggleTheme,'切换星穹夜航 / 晴窗手札 · Alt + Shift + L');
-        swap.id='tpt-swap';swap.setAttribute('aria-label','切换日夜主题');
-        swap.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="6.5"/><path d="M12 5.5a6.5 6.5 0 0 0 0 13Z" fill="currentColor"/><path d="M12 1v1m0 20v1M1 12h1m20 0h1M4 4l1 1m14 14 1 1M4 20l1-1M19 5l1-1"/></svg>';
-        const refresh=()=>{swap.hidden=!themeNames.every(name=>Array.from(themeSelect.options).some(o=>o.value===name));};
-        new MutationObserver(refresh).observe(themeSelect,{childList:true,subtree:true});
-        refresh();launch.after(swap);
-    }
     window.addEventListener('keydown',e=>{
         if(!e.altKey || e.ctrlKey || e.metaKey || e.isComposing || e.repeat) return;
         const letter = e.code?.startsWith('Key') ? e.code.slice(3) : e.key?.toUpperCase();
